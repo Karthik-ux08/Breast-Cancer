@@ -1,4 +1,8 @@
 import os
+import sys
+import socket
+import subprocess
+import time
 import requests
 import streamlit as st
 from dotenv import load_dotenv
@@ -7,6 +11,35 @@ from dotenv import load_dotenv
 load_dotenv()
 
 FASTAPI_URL = os.getenv("FASTAPI_URL", "http://localhost:8000")
+
+def start_backend():
+    # Parse port from FASTAPI_URL
+    port = 8000
+    if "localhost" in FASTAPI_URL or "127.0.0.1" in FASTAPI_URL:
+        try:
+            port = int(FASTAPI_URL.split(":")[-1].split("/")[0])
+        except Exception:
+            pass
+        
+        # Check if port is already open
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            is_running = s.connect_ex(("127.0.0.1", port)) == 0
+            
+        if not is_running:
+            try:
+                # Start uvicorn as a background subprocess
+                subprocess.Popen(
+                    [sys.executable, "-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", str(port)],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL
+                )
+                # Give it a moment to boot
+                time.sleep(2)
+            except Exception as e:
+                st.error(f"Error auto-starting backend: {e}")
+
+# Run startup check
+start_backend()
 
 # Setup page layout
 st.set_page_config(
