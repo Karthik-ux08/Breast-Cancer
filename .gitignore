@@ -1,0 +1,17 @@
+# Secrets and configuration
+.env
+
+# Databases
+*.db
+chat_app.db
+
+# Python caches and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE files
+.vscode/
+.idea/
