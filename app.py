@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 # Load configuration
 load_dotenv()
 
-FASTAPI_URL = os.getenv("FASTAPI_URL", "http://localhost:8000")
+FASTAPI_URL = os.getenv("FASTAPI_URL", "https://ask-ai-6qtps8s4umcnwgsrspebca.streamlit.app/")
 
 def start_backend():
     # Parse port from FASTAPI_URL
